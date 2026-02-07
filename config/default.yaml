@@ -1,0 +1,54 @@
+# DeepSpeed VisualChat Multimodal Training - Default Configuration
+# See README for full parameter documentation.
+
+# ── Model ───────────────────────────────────────────────────────────────────
+model:
+  lm_model_name_or_path: "meta-llama/Llama-2-7b-hf"
+  vision_model_name_or_path: "openai/clip-vit-large-patch14"
+  vis_proj: "baseline"            # choices: baseline, vit, perceiver
+  enable_mmca_attention: false
+  max_seq_len: 4096
+
+# ── LoRA ────────────────────────────────────────────────────────────────────
+lora:
+  lang_lora_dim: 0                # 0 = disabled, >0 = LoRA rank for language model
+  lang_lora_module_name: "model.layers."
+  vis_lora_dim: 0                 # 0 = disabled, >0 = LoRA rank for vision encoder
+  vis_lora_module_name: "encoder.layers."
+  only_optimize_lora: false
+
+# ── Data ────────────────────────────────────────────────────────────────────
+data:
+  data_path: "./data/"
+  dataset_names:
+    - "minigpt4"
+  dataset_samples:
+    - "all"
+  dataset_concatenate_samples:
+    - 1
+  max_num_image_per_sample: 8
+  data_train_split_ratio: 0.9
+
+# ── Training ────────────────────────────────────────────────────────────────
+training:
+  num_train_epochs: 6
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  learning_rate: 1.0e-3
+  learning_rate_pretraining_components: 0.0  # 0 = use main LR
+  weight_decay: 0.0
+  gradient_accumulation_steps: 1
+  lr_scheduler_type: "cosine"
+  num_warmup_steps: 0             # >1 = absolute steps, <=1 = ratio
+  gradient_checkpointing: false
+  seed: 1234
+
+# ── DeepSpeed ───────────────────────────────────────────────────────────────
+deepspeed:
+  zero_stage: 0                   # ZeRO optimization stage (0-3)
+  precision: "fp16"               # fp16 or bf16
+  enable_tensorboard: false
+
+# ── Output ──────────────────────────────────────────────────────────────────
+output:
+  output_dir: "./output/"

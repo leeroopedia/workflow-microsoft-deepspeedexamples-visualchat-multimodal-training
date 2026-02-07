@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Model checkpoints and data
+*.bin
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+output/
+logs/
+tensorboard/
+
+# Data (top-level only — do not ignore src/data/)
+/data/
+*.json
+!config/*.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
